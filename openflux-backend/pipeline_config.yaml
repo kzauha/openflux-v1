@@ -1,0 +1,71 @@
+resources:
+  io_manager:
+    config:
+      base_dir: "data/outputs"
+
+  # Global Configuration - Single Source of Truth
+  global_config:
+    config:
+      symbol: "BTC/USDT"
+      timeframe: "1h"
+      sl_mult: 1.0
+      tp_mult: 3.0
+      max_bars: 200
+
+ops:
+  # Phase 1: Data Ingestion
+  raw_crypto_ohlcv:
+    config:
+      exchange_id: "binance"
+      days_back: 730
+      limit: 1000
+      include_funding_rates: true
+      funding_z_score_days: 20
+
+  # Phase 2: Feature Engineering
+  features_matrix:
+    config:
+      rsi_period: 14
+      atr_period: 14
+      sma_50_period: 50
+      sma_200_period: 200
+      funding_ema_period: 169
+      funding_std_period: 169
+      volume_ma_period: 20
+      lookback_for_low: 50
+
+  # Phase 3: Oracle
+  training_labels:
+    config: {}
+
+  # Phase 4: Sampling
+  training_dataset:
+    config:
+      balance_ratio: 1.5
+      min_positives: 50
+
+  # Phase 5: Miner
+  entry_rules:
+    config:
+      max_depth: 5
+      min_samples_leaf: 30
+      n_estimators: 500
+      n_bins: 5
+      min_forest_consensus: 2
+      n_splits: 4
+      holdout_pct: 0.3
+      min_precision: 0.51
+      min_holdout_samples: 10
+      similarity_threshold: 0.75
+      n_jobs: 2
+
+  # Phase 6: Backtest
+  backtest_results:
+    config:
+      initial_capital: 10000.0
+      fee_pct: 0.05
+      slippage_pct: 0.05
+
+  # Phase 7: Reporting
+  final_report:
+    config: {}

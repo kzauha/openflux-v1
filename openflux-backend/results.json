@@ -1,0 +1,115 @@
+{
+  "run_id": "5a2baa28",
+  "status": "COMPLETED",
+  "combined_backtest": {
+    "trades": 50,
+    "wins": 21,
+    "losses": 29,
+    "avg_r": 0.68,
+    "sharpe_ratio": 1.82,
+    "profit_factor": 2.2,
+    "max_drawdown": -0.0863,
+    "roi_pct": 108.1,
+    "net_pnl": 10805.8,
+    "avg_bars_held": 11.9,
+    "initial_capital": 10000.0,
+    "final_capital": 20805.8
+  },
+  "rule_by_rule": [
+    {
+      "rule_id": "RF_05",
+      "condition_human": "(ATR_Ratio > 0.0154) AND (Funding_Z <= -0.8180) AND (RSI_14 <= 55.3023) AND (Z_SMA200 <= -0.9603)",
+      "holdout": {
+        "winrate": 62.96,
+        "samples": 27,
+        "avg_r": 1.5185
+      },
+      "backtest": {
+        "trades": 34,
+        "wins": 16,
+        "losses": 18,
+        "avg_r": 0.88,
+        "sharpe_ratio": 1.81,
+        "roi_pct": 86.6,
+        "net_pnl": 8663.18,
+        "signals": 157
+      }
+    },
+    {
+      "rule_id": "RF_02",
+      "condition_human": "(ATR_Ratio > 0.0191) AND (Vol_Ratio <= 0.6989) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= -0.2011)",
+      "holdout": {
+        "winrate": 71.43,
+        "samples": 14,
+        "avg_r": 1.8571
+      },
+      "backtest": {
+        "trades": 27,
+        "wins": 13,
+        "losses": 14,
+        "avg_r": 0.93,
+        "sharpe_ratio": 1.77,
+        "roi_pct": 77.2,
+        "net_pnl": 7722.25,
+        "signals": 105
+      }
+    },
+    {
+      "rule_id": "RF_11",
+      "condition_human": "(ATR_Ratio > 0.0191) AND (Funding_Z <= -0.2725) AND (RSI_14 <= 48.7087) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= -1.0975)",
+      "holdout": {
+        "winrate": 54.55,
+        "samples": 11,
+        "avg_r": 1.1818
+      },
+      "backtest": {
+        "trades": 23,
+        "wins": 11,
+        "losses": 12,
+        "avg_r": 0.91,
+        "sharpe_ratio": 1.72,
+        "roi_pct": 69.9,
+        "net_pnl": 6992.96,
+        "signals": 80
+      }
+    },
+    {
+      "rule_id": "RF_04",
+      "condition_human": "(ATR_Ratio > 0.0191) AND (Funding_Z <= 0.6956) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= -1.0975)",
+      "holdout": {
+        "winrate": 66.67,
+        "samples": 15,
+        "avg_r": 1.6667
+      },
+      "backtest": {
+        "trades": 31,
+        "wins": 14,
+        "losses": 17,
+        "avg_r": 0.81,
+        "sharpe_ratio": 1.71,
+        "roi_pct": 79.2,
+        "net_pnl": 7917.49,
+        "signals": 121
+      }
+    },
+    {
+      "rule_id": "RF_09",
+      "condition_human": "(ATR_Ratio > 0.0132) AND (Funding_Z <= -0.8180) AND (Vol_Ratio > 0.4875) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= 0.6873)",
+      "holdout": {
+        "winrate": 57.14,
+        "samples": 28,
+        "avg_r": 1.2857
+      },
+      "backtest": {
+        "trades": 40,
+        "wins": 17,
+        "losses": 23,
+        "avg_r": 0.7,
+        "sharpe_ratio": 1.64,
+        "roi_pct": 78.6,
+        "net_pnl": 7856.37,
+        "signals": 144
+      }
+    }
+  ]
+}

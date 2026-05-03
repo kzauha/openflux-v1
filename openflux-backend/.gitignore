@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+.env/
+
+# Environment variables
+.env
+.env.*
+
+# Bytecode & caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Debug & test scripts
+debug_*.py
+debug_*.txt
+test_*.py
+*_test.py
+*_debug.py
+
+# Dagster
+.dagster/
+dagster_home/
+
+# Data outputs
+/data/processed/
+/data/raw/
+/data/features/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Build artifacts
+build/
+dist/
+
+# Coverage
+.coverage
+htmlcov/
+
+# Node (if frontend added later)
+node_modules/

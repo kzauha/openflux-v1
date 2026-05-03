@@ -1,0 +1,91 @@
+{
+  "status": "RULES_FOUND",
+  "rules": [
+    {
+      "condition_python": "(ATR_Ratio > 0.0191) & (Vol_Ratio <= 0.6989) & (Z_SMA200 <= -0.9603) & (Z_SMA50 <= -0.2011)",
+      "condition_human": "(ATR_Ratio > 0.0191) AND (Vol_Ratio <= 0.6989) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= -0.2011)",
+      "metrics": {
+        "train_precision": 0.6098,
+        "train_support": 48,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.5063,
+        "holdout_precision": 0.7143,
+        "holdout_support": 14,
+        "holdout_avg_r": 1.8571
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_02"
+    },
+    {
+      "condition_python": "(ATR_Ratio > 0.0191) & (Funding_Z <= 0.6956) & (Z_SMA200 <= -0.9603) & (Z_SMA50 <= -1.0975)",
+      "condition_human": "(ATR_Ratio > 0.0191) AND (Funding_Z <= 0.6956) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= -1.0975)",
+      "metrics": {
+        "train_precision": 0.7625,
+        "train_support": 55,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.7156,
+        "holdout_precision": 0.6667,
+        "holdout_support": 15,
+        "holdout_avg_r": 1.6667
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_04"
+    },
+    {
+      "condition_python": "(ATR_Ratio > 0.0154) & (Funding_Z <= -0.8180) & (RSI_14 <= 55.3023) & (Z_SMA200 <= -0.9603)",
+      "condition_human": "(ATR_Ratio > 0.0154) AND (Funding_Z <= -0.8180) AND (RSI_14 <= 55.3023) AND (Z_SMA200 <= -0.9603)",
+      "metrics": {
+        "train_precision": 0.5657,
+        "train_support": 61,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.6067,
+        "holdout_precision": 0.6296,
+        "holdout_support": 27,
+        "holdout_avg_r": 1.5185
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_05"
+    },
+    {
+      "condition_python": "(ATR_Ratio > 0.0132) & (Funding_Z <= -0.8180) & (Vol_Ratio > 0.4875) & (Z_SMA200 <= -0.9603) & (Z_SMA50 <= 0.6873)",
+      "condition_human": "(ATR_Ratio > 0.0132) AND (Funding_Z <= -0.8180) AND (Vol_Ratio > 0.4875) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= 0.6873)",
+      "metrics": {
+        "train_precision": 0.5495,
+        "train_support": 54,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.6307,
+        "holdout_precision": 0.5714,
+        "holdout_support": 28,
+        "holdout_avg_r": 1.2857
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_09"
+    },
+    {
+      "condition_python": "(ATR_Ratio > 0.0191) & (Funding_Z <= -0.2725) & (RSI_14 <= 48.7087) & (Z_SMA200 <= -0.9603) & (Z_SMA50 <= -1.0975)",
+      "condition_human": "(ATR_Ratio > 0.0191) AND (Funding_Z <= -0.2725) AND (RSI_14 <= 48.7087) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= -1.0975)",
+      "metrics": {
+        "train_precision": 0.5821,
+        "train_support": 43,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.6111,
+        "holdout_precision": 0.5455,
+        "holdout_support": 11,
+        "holdout_avg_r": 1.1818
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_11"
+    }
+  ],
+  "meta": {
+    "strategy": "RF_DirectExecutor_v2",
+    "n_estimators": 500,
+    "max_depth": 5,
+    "consensus_count": 189,
+    "validated_count": 88,
+    "rules_unique": 35,
+    "breakeven_precision": 0.25,
+    "min_precision_used": 0.3,
+    "global_train_acc": 0.6089
+  }
+}

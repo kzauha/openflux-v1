@@ -1,0 +1,294 @@
+{
+  "run_id": "5a2baa28",
+  "status": "COMPLETED",
+  "summary": {
+    "total_trades": 50,
+    "win_rate": 0.42,
+    "avg_trade_return": 0.01583,
+    "total_simple_return": 1.0806,
+    "profit_factor": 2.2,
+    "max_drawdown": -0.0863,
+    "final_capital": 20805.8,
+    "net_profit": 10805.8
+  },
+  "diagnostics": {
+    "breakeven_precision": 0.25,
+    "strategy_profile": "Balanced swing trading",
+    "regime_warning": null,
+    "kernel_params": {
+      "SL_MULT": 1.0,
+      "TP_MULT": 3.0,
+      "MAX_BARS": 200
+    },
+    "rule_insights": [
+      {
+        "rule_id": "RF_02",
+        "insight": "This rule captures strong bearish momentum with extreme oversold conditions. It triggers when price is significantly below both the 200-period SMA (Z_SMA200 <= -0.96, ~1.5 standard deviations below) and the 50-period SMA (Z_SMA50 <= -0.20), indicating a steep downward trend. The combination of above-average volatility (ATR_Ratio > 0.019) and below-average volume (Vol_Ratio <= 0.699) suggests a fear-driven capitulation phase where selling pressure is intense but volume is drying up, often a precursor to reversal."
+      },
+      {
+        "rule_id": "RF_04",
+        "insight": "This rule targets deep oversold conditions with extreme short-term weakness. It requires price to be significantly below both SMAs (Z_SMA200 <= -0.96, Z_SMA50 <= -1.10) and filters for negative funding rates (Funding_Z <= 0.6956), indicating bearish sentiment in the perpetual swap market. The elevated volatility (ATR_Ratio > 0.019) suggests a panic sell-off where short-term momentum is severely negative while the long-term trend remains bearish."
+      },
+      {
+        "rule_id": "RF_05",
+        "insight": "This rule identifies moderate oversold conditions with improving sentiment. It triggers when price is below the 200-period SMA (Z_SMA200 <= -0.96) but RSI is neutral to slightly oversold (RSI_14 <= 55.3), suggesting selling pressure is waning. The negative funding rate (Funding_Z <= -0.818) confirms bearish sentiment is present but not extreme, while elevated volatility (ATR_Ratio > 0.154) indicates active price discovery."
+      },
+      {
+        "rule_id": "RF_09",
+        "insight": "This rule captures early-stage recovery attempts from oversold conditions. It requires price to be below the 200-period SMA (Z_SMA200 <= -0.96) with negative funding (Funding_Z <= -0.818), but allows for Z_SMA50 to be positive (up to 0.687), meaning the short-term trend might be turning up. The moderate volume requirement (Vol_Ratio > 0.488) ensures there's enough participation for a potential bounce."
+      },
+      {
+        "rule_id": "RF_11",
+        "insight": "This rule targets capitulation scenarios with extreme short-term weakness. It requires both SMAs to show severe bearish conditions (Z_SMA200 <= -0.96, Z_SMA50 <= -1.10) with RSI indicating moderate selling pressure (RSI_14 <= 48.71). The less negative funding rate (Funding_Z <= -0.2725) compared to other rules suggests this captures the most extreme selling phases where even funding rates haven't fully adjusted to the panic."
+      }
+    ],
+    "overall_analysis": "The strategy exclusively targets extreme bearish oversold conditions with high precision, focusing on deep pullbacks below both SMAs where volatility is elevated. All five rules share the core requirement of Z_SMA200 <= -0.96, indicating a strong bias toward catching bounces in severe downtrends. The 42% win rate with a 2.2 profit factor suggests these high-precision entries are well-timed for mean reversion, though the strategy is heavily dependent on BTC remaining in bear or correction mode to be effective.",
+    "suggestions": [
+      "Consider adding rules that capture bullish oversold conditions (RSI_14 < 30 with Z_SMA200 > 0) to diversify beyond just bearish reversals",
+      "Monitor for regime shifts - if BTC breaks above the 200-period SMA, these rules may become less effective and should be disabled"
+    ]
+  },
+  "yearly_performance": {
+    "2024": 0.35,
+    "2025": 0.4413
+  },
+  "best_rules": [],
+  "backtest_metrics": {
+    "trades": 50,
+    "wins": 21,
+    "losses": 29,
+    "win_rate": 42.0,
+    "return_pct": 108.1,
+    "avg_r": 0.68,
+    "sharpe_ratio": 1.82,
+    "avg_bars_held": 11.9,
+    "initial_capital": 10000.0,
+    "final_capital": 20805.8,
+    "rules_evaluated": 5,
+    "rule_attribution": {
+      "RF_05": 157,
+      "RF_02": 105,
+      "RF_11": 80,
+      "RF_04": 121,
+      "RF_09": 144
+    },
+    "per_rule": [
+      {
+        "rule_id": "RF_05",
+        "trades": 34,
+        "wins": 16,
+        "win_rate": 47.1,
+        "avg_r": 0.88,
+        "sharpe": 1.81,
+        "net_roi_pct": 86.6,
+        "net_pnl": 8663.18,
+        "signals": 157
+      },
+      {
+        "rule_id": "RF_02",
+        "trades": 27,
+        "wins": 13,
+        "win_rate": 48.1,
+        "avg_r": 0.93,
+        "sharpe": 1.77,
+        "net_roi_pct": 77.2,
+        "net_pnl": 7722.25,
+        "signals": 105
+      },
+      {
+        "rule_id": "RF_11",
+        "trades": 23,
+        "wins": 11,
+        "win_rate": 47.8,
+        "avg_r": 0.91,
+        "sharpe": 1.72,
+        "net_roi_pct": 69.9,
+        "net_pnl": 6992.96,
+        "signals": 80
+      },
+      {
+        "rule_id": "RF_04",
+        "trades": 31,
+        "wins": 14,
+        "win_rate": 45.2,
+        "avg_r": 0.81,
+        "sharpe": 1.71,
+        "net_roi_pct": 79.2,
+        "net_pnl": 7917.49,
+        "signals": 121
+      },
+      {
+        "rule_id": "RF_09",
+        "trades": 40,
+        "wins": 17,
+        "win_rate": 42.5,
+        "avg_r": 0.7,
+        "sharpe": 1.64,
+        "net_roi_pct": 78.6,
+        "net_pnl": 7856.37,
+        "signals": 144
+      }
+    ],
+    "kernel_params": {
+      "SL_MULT": 1.0,
+      "TP_MULT": 3.0,
+      "MAX_BARS": 200
+    },
+    "miner_meta": {
+      "strategy": "RF_DirectExecutor_v2",
+      "n_estimators": 500,
+      "max_depth": 5,
+      "consensus_count": 189,
+      "validated_count": 88,
+      "rules_unique": 35,
+      "breakeven_precision": 0.25,
+      "min_precision_used": 0.3,
+      "global_train_acc": 0.6089
+    }
+  },
+  "rules": [
+    {
+      "condition_python": "(ATR_Ratio > 0.0191) & (Vol_Ratio <= 0.6989) & (Z_SMA200 <= -0.9603) & (Z_SMA50 <= -0.2011)",
+      "condition_human": "(ATR_Ratio > 0.0191) AND (Vol_Ratio <= 0.6989) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= -0.2011)",
+      "metrics": {
+        "train_precision": 0.6098,
+        "train_support": 48,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.5063,
+        "holdout_precision": 0.7143,
+        "holdout_support": 14,
+        "holdout_avg_r": 1.8571
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_02"
+    },
+    {
+      "condition_python": "(ATR_Ratio > 0.0191) & (Funding_Z <= 0.6956) & (Z_SMA200 <= -0.9603) & (Z_SMA50 <= -1.0975)",
+      "condition_human": "(ATR_Ratio > 0.0191) AND (Funding_Z <= 0.6956) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= -1.0975)",
+      "metrics": {
+        "train_precision": 0.7625,
+        "train_support": 55,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.7156,
+        "holdout_precision": 0.6667,
+        "holdout_support": 15,
+        "holdout_avg_r": 1.6667
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_04"
+    },
+    {
+      "condition_python": "(ATR_Ratio > 0.0154) & (Funding_Z <= -0.8180) & (RSI_14 <= 55.3023) & (Z_SMA200 <= -0.9603)",
+      "condition_human": "(ATR_Ratio > 0.0154) AND (Funding_Z <= -0.8180) AND (RSI_14 <= 55.3023) AND (Z_SMA200 <= -0.9603)",
+      "metrics": {
+        "train_precision": 0.5657,
+        "train_support": 61,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.6067,
+        "holdout_precision": 0.6296,
+        "holdout_support": 27,
+        "holdout_avg_r": 1.5185
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_05"
+    },
+    {
+      "condition_python": "(ATR_Ratio > 0.0132) & (Funding_Z <= -0.8180) & (Vol_Ratio > 0.4875) & (Z_SMA200 <= -0.9603) & (Z_SMA50 <= 0.6873)",
+      "condition_human": "(ATR_Ratio > 0.0132) AND (Funding_Z <= -0.8180) AND (Vol_Ratio > 0.4875) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= 0.6873)",
+      "metrics": {
+        "train_precision": 0.5495,
+        "train_support": 54,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.6307,
+        "holdout_precision": 0.5714,
+        "holdout_support": 28,
+        "holdout_avg_r": 1.2857
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_09"
+    },
+    {
+      "condition_python": "(ATR_Ratio > 0.0191) & (Funding_Z <= -0.2725) & (RSI_14 <= 48.7087) & (Z_SMA200 <= -0.9603) & (Z_SMA50 <= -1.0975)",
+      "condition_human": "(ATR_Ratio > 0.0191) AND (Funding_Z <= -0.2725) AND (RSI_14 <= 48.7087) AND (Z_SMA200 <= -0.9603) AND (Z_SMA50 <= -1.0975)",
+      "metrics": {
+        "train_precision": 0.5821,
+        "train_support": 43,
+        "forest_votes": 2,
+        "wf_avg_precision": 0.6111,
+        "holdout_precision": 0.5455,
+        "holdout_support": 11,
+        "holdout_avg_r": 1.1818
+      },
+      "quality": "STRONG",
+      "rule_id": "RF_11"
+    }
+  ],
+  "per_rule_backtest": [
+    {
+      "rule_id": "RF_05",
+      "trades": 34,
+      "wins": 16,
+      "win_rate": 47.1,
+      "avg_r": 0.88,
+      "sharpe": 1.81,
+      "net_roi_pct": 86.6,
+      "net_pnl": 8663.18,
+      "signals": 157
+    },
+    {
+      "rule_id": "RF_02",
+      "trades": 27,
+      "wins": 13,
+      "win_rate": 48.1,
+      "avg_r": 0.93,
+      "sharpe": 1.77,
+      "net_roi_pct": 77.2,
+      "net_pnl": 7722.25,
+      "signals": 105
+    },
+    {
+      "rule_id": "RF_11",
+      "trades": 23,
+      "wins": 11,
+      "win_rate": 47.8,
+      "avg_r": 0.91,
+      "sharpe": 1.72,
+      "net_roi_pct": 69.9,
+      "net_pnl": 6992.96,
+      "signals": 80
+    },
+    {
+      "rule_id": "RF_04",
+      "trades": 31,
+      "wins": 14,
+      "win_rate": 45.2,
+      "avg_r": 0.81,
+      "sharpe": 1.71,
+      "net_roi_pct": 79.2,
+      "net_pnl": 7917.49,
+      "signals": 121
+    },
+    {
+      "rule_id": "RF_09",
+      "trades": 40,
+      "wins": 17,
+      "win_rate": 42.5,
+      "avg_r": 0.7,
+      "sharpe": 1.64,
+      "net_roi_pct": 78.6,
+      "net_pnl": 7856.37,
+      "signals": 144
+    }
+  ],
+  "rules_meta": {
+    "strategy": "RF_DirectExecutor_v2",
+    "n_estimators": 500,
+    "max_depth": 5,
+    "consensus_count": 189,
+    "validated_count": 88,
+    "rules_unique": 35,
+    "breakeven_precision": 0.25,
+    "min_precision_used": 0.3,
+    "global_train_acc": 0.6089
+  }
+}

@@ -1,0 +1,221 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 95%;
+
+    font-size: 17px;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 240 4% 12%;
+    --muted-foreground: 240 5% 70%;
+
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 240 4% 18%;
+    --input: 240 4% 18%;
+    --ring: 160 84% 39%;
+
+    --radius: 0px;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 240 4% 12%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 4% 18%;
+    --sidebar-ring: 160 84% 39%;
+
+    /* Custom data tokens */
+    --data-positive: 160 84% 39%;
+    --data-negative: 0 72% 51%;
+    --data-neutral: 240 5% 55%;
+    --data-highlight: 160 70% 50%;
+
+    /* Grid pattern */
+    --grid-color: hsl(240 4% 12%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .font-mono-label {
+    @apply font-mono text-xs uppercase tracking-widest;
+  }
+
+  .section-label {
+    @apply font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid-color) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-grid-subtle {
+    background-image:
+      linear-gradient(hsl(240 4% 12% / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(240 4% 12% / 0.5) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .terminal-card {
+    @apply bg-card border border-border p-4;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-200;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    border-color: hsl(var(--accent));
+  }
+}
+
+/* Custom scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+/* Global scrollbar override */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+
+/* Styled range slider */
+.styled-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    hsl(var(--accent) / 0.15),
+    hsl(var(--border))
+  );
+  outline: none;
+  cursor: pointer;
+  position: relative;
+}
+.styled-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: hsl(var(--border));
+  border: none;
+}
+.styled-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: hsl(var(--accent));
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  margin-top: -5px;
+  box-shadow:
+    0 0 8px hsl(var(--accent) / 0.4),
+    0 0 2px hsl(var(--accent) / 0.6);
+  transition:
+    box-shadow 0.15s,
+    transform 0.1s;
+}
+.styled-slider::-webkit-slider-thumb:hover {
+  box-shadow:
+    0 0 14px hsl(var(--accent) / 0.6),
+    0 0 4px hsl(var(--accent) / 0.8);
+  transform: scale(1.15);
+}
+.styled-slider::-webkit-slider-thumb:active {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px hsl(var(--accent) / 0.7);
+}
+.styled-slider::-moz-range-track {
+  height: 4px;
+  background: hsl(var(--border));
+  border: none;
+}
+.styled-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: hsl(var(--accent));
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  box-shadow: 0 0 8px hsl(var(--accent) / 0.4);
+}
+.styled-slider::-moz-range-progress {
+  background: hsl(var(--accent) / 0.3);
+  height: 4px;
+}
+
+@keyframes cursor-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1s infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
